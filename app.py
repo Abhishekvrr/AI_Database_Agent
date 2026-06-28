@@ -123,8 +123,38 @@ if question:
                     st.session_state.messages
                 )
 
+                # Check if the requested table is not available
+                if sql.strip() == "NOT_AVAILABLE":
+
+                    available_tables = list(schema.keys())
+
+                    st.warning("⚠️ Requested data is not available in this database.")
+
+                    st.markdown("### Available Tables")
+
+                    for table in available_tables:
+                        st.write(f"• {table}")
+
+                    st.stop()
+
                 result = execute_query(sql)
 
+
+                if isinstance(result, str):
+
+                    if result == "Query executed successfully.":
+
+                        st.success("✅ Query executed successfully.")
+                        st.code(sql, language="sql")
+                        st.stop()
+
+                    else:
+
+                        st.error("❌ SQL Execution Failed")
+                        st.code(result)
+                        st.stop()
+
+                # Continue only if result is a DataFrame
                 explanation = explain_data(result.to_string())
 
                 fig = generate_chart(result)

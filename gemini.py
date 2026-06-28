@@ -31,13 +31,17 @@ Previous Conversation:
 {conversation}
 
 Rules:
-1. Return ONLY SQL.
-2. Never explain.
-3. Never use markdown.
-4. Use SQLite syntax only.
-5. Understand follow-up questions.
-6. If user says "them", "those", "their", use previous conversation.
-7. Limit to 20 rows unless specified.
+1. Return ONLY one SQLite SQL statement.
+2. Use ONLY the tables and columns present in the provided schema.
+3. Never create, alter, drop or delete tables.
+4. Never generate INSERT, UPDATE or DELETE statements.
+5. Never explain the SQL.
+6. Never use markdown.
+7. Use SQLite syntax only.
+8. Understand follow-up questions.
+9. If the user's request refers to a table that is not present in the schema, return ONLY:
+NOT_AVAILABLE
+10. Limit results to 20 rows unless the user specifies otherwise.
 
 Current User Question:
 

@@ -39,6 +39,27 @@ def execute_query(query):
     conn = get_connection()
 
     try:
+        first_word = query.strip().split()[0].upper()
+
+        if first_word == "SELECT":
+            df = pd.read_sql_query(query, conn)
+            conn.close()
+            return df
+
+        else:
+            cursor = conn.cursor()
+            cursor.executescript(query)
+            conn.commit()
+            conn.close()
+
+            return "Query executed successfully."
+
+    except Exception as e:
+        conn.close()
+        return str(e)
+    conn = get_connection()
+
+    try:
         df = pd.read_sql_query(query, conn)
         conn.close()
         return df
