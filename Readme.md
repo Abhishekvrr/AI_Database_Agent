@@ -178,7 +178,7 @@ Available Tables:
 Displays the conversational interface where users interact with the AI Database Assistant.
 
 
-![Home Page](./OutputScreenshots/home.png)
+![Home Page](./OutputScreenshots/home.png.png)
 ---
 
 ## 💬 Natural Language Query
